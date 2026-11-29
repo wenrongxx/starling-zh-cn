@@ -113,24 +113,23 @@ THIRD_PARTY_NOTICES.md       上游的第三方声明（原样保留）
 
 ## 许可证
 
-**本项目整体以 MIT 许可证分发**，全文见 [LICENSE](LICENSE)。
+- **本仓库（含汉化改动、构建脚本与文档）：[AGPL-3.0-or-later](LICENSE)**；
+- **来自上游 Starling / Horizon 的代码：MIT**，版权归原作者，原文见 [LICENSE-MIT.txt](LICENSE-MIT.txt)；
+- 上游 MIT 代码与本仓库改动可以共存（MIT 与 AGPL 兼容，MIT 的部分保持 MIT 并保留通知）。
 
-- 上游 Starling / Horizon 代码：版权归 Ludovic Marie 与 Horizon 贡献者，MIT；
-- 简体中文汉化层（`i18n/`、`packaging/` 下的语言文件）：由 wenrongxx 整理与翻译，同样以 **MIT** 授权，
-  可自由使用、修改与再分发，保留出处即可；
-- 语言文件中的 Minecraft 英文原文与官方简体中文译文：版权归 Mojang 与原译者，
-  **不在本项目的授权范围内**，本项目只对“整理、补充与修订”的部分主张版权。
+### 组件区分
 
-非 MIT 组件（详见 [NOTICE.md](NOTICE.md)）：
-
-| 组件 | 许可证 | 版权 / 来源 |
+| 组件 | 位置 | 许可证 |
 |---|---|---|
-| OpenJDK 25（APK 内置） | GPLv2 + Classpath Exception | OpenJDK / AngelAuraMC，见 [third_party/jre25/](third_party/jre25/) |
-| Noto Sans SC、Geist 字体 | SIL OFL 1.1 | Adobe / Google / The Geist Project，见 [fonts/OFL.txt](fonts/OFL.txt) |
-| Minecraft 游戏资源（jar、assets、官方贴图） | 不随本项目分发 | Mojang |
+| 本汉化版的改动（Rust / 文档 / 构建脚本） | 本仓库 | AGPL-3.0-or-later |
+| 上游 Starling / Horizon（Rust 与 Java 源码） | 上游仓库 | MIT |
+| 陶瓦联机 Terracotta（Android `.so` 与 `TerracottaAndroidAPI.java`，内置时） | `third_party/` 或 APK | AGPL-3.0-or-later |
+| 内置 OpenJDK 25 | APK `assets/jre25-*` | GPLv2 + Classpath Exception |
+| 字体（Noto Sans SC / Geist） | 字体子集 | SIL OFL 1.1 |
+| libadrenotools 等上游原生库 | APK `lib/` | 见 THIRD_PARTY_NOTICES.md |
 
-本项目是非官方社区汉化，与 Mojang、Microsoft、Starling 及 Horizon 项目**没有隶属关系**；
-“Minecraft” 是 Mojang 的商标。
+非官方项目，与 Mojang / Microsoft 无关；APK 不分发 Minecraft 游戏资源。
+
 
 ## 致谢
 

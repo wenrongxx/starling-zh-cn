@@ -1,3 +1,17 @@
+# 第三方组件与许可证
+
+本仓库整体按 **AGPL-3.0-or-later** 发布；下表逐项区分各组件及其授权，**不把第三方代码当作本仓库自有代码**。
+
+| 组件 | 对应文件 / 位置 | 许可证 | 来源 |
+|---|---|---|---|
+| Starling / Horizon（上游） | 除汉化改动外的 Rust 与 Java 源码 | MIT | https://github.com/starling-client/starling |
+| 陶瓦联机 Terracotta（内置时） | `terracotta-android-arm64v8a.so`、`TerracottaAndroidAPI.java` | AGPL-3.0-or-later | https://github.com/burningtnt/Terracotta |
+| OpenJDK 25（内置运行时） | APK `assets/jre25-android-arm64.tar.xz` | GPLv2 + Classpath Exception | https://adoptium.net |
+| Noto Sans SC / Geist | 字体子集 | SIL OFL 1.1 | Google Fonts / Vercel |
+| libadrenotools、libc++_shared 等 | APK `lib/arm64-v8a/` | 各自的许可证 | 见上游仓库 |
+
+---
+
 # Third-party notices
 
 ## cap-std / cap-fs-ext

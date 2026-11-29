@@ -62,3 +62,20 @@
 
 本项目是社区汉化，与 Mojang、Microsoft、Starling 及 Horizon 项目**没有隶属关系**。
 “Minecraft” 是 Mojang 的商标；Microsoft 账户登录使用公开的 OAuth 设备码流程。
+
+## 许可证变更（2026-11-30）
+
+本仓库自 v0.9.0-zh-cn.20 起改为 **AGPL-3.0-or-later** 发布，原因是要内置第三方联机组件
+（陶瓦联机 / Terracotta，其 AGPL 例外不覆盖 JNI 动态链接）。
+
+变更后的划分：
+
+- **上游 Starling / Horizon 的代码仍为 MIT**（原文见 `LICENSE-MIT.txt`，版权归原作者）；
+- **本汉化版的改动为 AGPL-3.0-or-later**（含 Rust 改动、构建脚本、文档）；
+- **第三方组件各自独立授权**，逐项列在 `THIRD_PARTY_NOTICES.md`，包括：
+  - 陶瓦联机 Terracotta：AGPL-3.0-or-later（`ffi/TerracottaAndroidAPI.java` 与 Android `.so`），
+    来源 https://github.com/burningtnt/Terracotta ；
+  - 内置 OpenJDK 25：GPLv2 + Classpath Exception；
+  - 字体：SIL OFL 1.1。
+
+如果分发修改版，请同时遵守 AGPL-3.0 的源码提供义务（本仓库即源码）。
