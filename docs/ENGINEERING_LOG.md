@@ -492,3 +492,15 @@
   `friendsRelay`（`ui_theme::set_preference` 由 `pub(crate)` 改 `pub`）。
 - 游戏侧读取本来就存在（`net::friends_relay_setting`），所以只加了入口。
 - 编译通过、装机启动无崩溃；文本框外观需真机确认（模拟器停在设置向导）。
+
+
+---
+
+## R32 · 2026-11-29（启动器更新提示）
+
+- 新增 `ha_launcher/update.rs`：读 `https://starling.wenrongxx.top/version.json`（自托管，躲开
+  GitHub API 限流/被墙），`build` 比内置的 `BUILD` 大才算更新；失败静默。
+- 启动器启动时后台查一次（线程 + channel），Play 页卡片里显示可点横幅，点击用
+  `platform::open_url` 打开下载页；同时写一条状态栏提示。
+- 比较逻辑用独立小程序验证：新/同版本/缺字段/非 JSON/回退 page 全部符合预期。
+- 需要在官网上放 `version.json`（模板见 `_work/version.json.example`）；每次发版 `BUILD` +1。

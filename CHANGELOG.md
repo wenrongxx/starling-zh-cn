@@ -1,6 +1,13 @@
 # 版本记录
 
-## v0.9.0-zh-cn.15（当前）
+## v0.9.0-zh-cn.16（当前）
+
+- 启动器**更新提示**：启动时在后台读官网的 `version.json`（`https://starling.wenrongxx.top/version.json`），
+  比当前建新就在 Play 页显示「发现新版本 … · 点此更新」横幅，点一下打开下载页；状态栏也会提示一次。
+  离线、网站没部署、被墙都静默忽略，不影响启动。
+- 版本比较用 `version.json` 里的 `build` 整数（安卓 manifest 仍是上游的 0.9.0/14，靠这个区分）。
+
+## v0.9.0-zh-cn.15
 
 - 启动器「设置 → 启动器」新增**「联机中继（可选）」文本框**：填自己的 `horizon-relay` 地址
   （`host:port`），留空即不用中继；保存后写进游戏目录 `horizon.txt` 的 `friendsRelay`，
