@@ -481,3 +481,14 @@
   `horizon_hooks::register(&horizon_friends::game::HOOKS)`，并在日志初始化后打印
   `Join a Friend available: true/false`。
 - 验证：模拟器 logcat 与 `logs/latest.log` 均为 `Join a Friend available: true`。
+
+
+---
+
+## R31 · 2026-11-29（启动器里的中继设置）
+
+- 启动器设置（Launcher 分类）加第 15 行「Friends relay (optional)」文本框；
+  `Config.friends_relay` 新字段（serde default），提交时写游戏目录 `horizon.txt` 的
+  `friendsRelay`（`ui_theme::set_preference` 由 `pub(crate)` 改 `pub`）。
+- 游戏侧读取本来就存在（`net::friends_relay_setting`），所以只加了入口。
+- 编译通过、装机启动无崩溃；文本框外观需真机确认（模拟器停在设置向导）。
