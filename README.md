@@ -13,7 +13,7 @@
 
 | 文件 | 大小 | SHA-256 |
 |---|---|---|
-| `starling-0.9.0-arm64-v8a-zh-cn-built-r32.apk` | 136.2 MiB | `8458471a422daeddd6ff7df3ab897c9d591fdd9a99f8efca1726755e72a8f586` |
+| `starling-0.9.0-arm64-v8a-zh-cn-built-r33.apk` | 136.2 MiB | `5609de54f0f6eddd721988429f8bdc4675e917ce823eea3680791429a664e17d` |
 | `SHA256SUMS.txt` | — | 校验用（`sha256sum -c`） |
 
 - 覆盖安装即可：同签名保留数据，换签名需先卸载（存档在 `Starling` 文件夹，不受影响）。
