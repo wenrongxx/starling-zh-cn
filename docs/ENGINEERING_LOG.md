@@ -467,3 +467,17 @@
 
 - 地址行后面再加一条灰色提示：多个地址「以上 N 个地址可以都发给朋友测试，哪个能进就用哪个。」，
   单个地址则提示换网络再试。设置窗口里的「对局域网开放」同样带这条。
+
+
+---
+
+## R30 · 2026-11-29（好友按钮修复）
+
+- 症状：大厅（标题画面）好友图标灰、`friend:代码` 连不上。
+- 原因：`net::joins_friends()` 依赖 `horizon_hooks::engine::tunnel()`，该解析器由
+  `horizon_friends::game::HOOKS` 提供，只有桌面版 `horizon-official::register()` 会注册；
+  安卓入口（`horizon-android` → `horizon-client`）从未注册。
+- 修：`friends` 特性同时打开 `horizon-friends/game`；`android.rs` 启动时
+  `horizon_hooks::register(&horizon_friends::game::HOOKS)`，并在日志初始化后打印
+  `Join a Friend available: true/false`。
+- 验证：模拟器 logcat 与 `logs/latest.log` 均为 `Join a Friend available: true`。

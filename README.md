@@ -9,11 +9,11 @@
 
 ## 下载
 
-**最新版：[v0.9.0-zh-cn.13](../../releases/latest)**（arm64-v8a，Android 8+）
+**最新版：[v0.9.0-zh-cn.14](../../releases/latest)**（arm64-v8a，Android 8+）
 
 | 文件 | 大小 | SHA-256 |
 |---|---|---|
-| `starling-0.9.0-arm64-v8a-zh-cn-built-r28.apk` | 136.2 MiB | `27001684684db8560c6973caa17177227612f76658e5bb76ba9673cea642bb28` |
+| `starling-0.9.0-arm64-v8a-zh-cn-built-r30.apk` | 136.2 MiB | `0fe5c444d8fab0646404e000e47b3e24aabd8d8e24d4886f1c3f8aded69e486b` |
 | `SHA256SUMS.txt` | — | 校验用（`sha256sum -c`） |
 
 - 覆盖安装即可：同签名保留数据，换签名需先卸载（存档在 `Starling` 文件夹，不受影响）。
