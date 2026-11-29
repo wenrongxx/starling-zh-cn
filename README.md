@@ -9,11 +9,11 @@
 
 ## 下载
 
-**最新版：[v0.9.0-zh-cn.16](../../releases/latest)**（arm64-v8a，Android 8+）
+**最新版：[v0.9.0-zh-cn.19](../../releases/latest)**（arm64-v8a，Android 8+）
 
 | 文件 | 大小 | SHA-256 |
 |---|---|---|
-| `starling-0.9.0-arm64-v8a-zh-cn-built-r33.apk` | 136.2 MiB | `5609de54f0f6eddd721988429f8bdc4675e917ce823eea3680791429a664e17d` |
+| `starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk` | 136.2 MiB | `ed55682b55a5b03397e9fc83cd24509bd8acd5a4f1207a28941c1268b68426f6` |
 | `SHA256SUMS.txt` | — | 校验用（`sha256sum -c`） |
 
 - 覆盖安装即可：同签名保留数据，换签名需先卸载（存档在 `Starling` 文件夹，不受影响）。
@@ -34,6 +34,17 @@
 完整改动见 [CHANGES.md](CHANGES.md)；每轮的来龙去脉见 [docs/ENGINEERING_LOG.md](docs/ENGINEERING_LOG.md)；
 发行合规说明（不含哪些 Mojang 资源、字体许可、语言文件来源）见 [NOTICE.md](NOTICE.md)。
 正版登录的实现思路见 [docs/LOGIN.md](docs/LOGIN.md)。
+
+## 更新提示
+
+- 打开游戏后，标题画面会检查官网的 [`version.json`](https://starling.wenrongxx.top/version.json)：
+  有新版本就弹出「Starling … 有新版本」，可选**更新 / 明天 / 不了**；
+- 点「更新」会下载 APK、按 SHA-256 校验，再交给 Android 安装（首次需允许「安装未知应用」）；
+  「明天」24 小时后再提示，「不了」下次启动再问；
+- 官网的版本号、APK 名、大小、SHA-256、下载链接和这段说明都由站点仓库的 GitHub Actions
+  在每次发版后自动生成，页面不用手改；
+- 启动器「设置 → 启动器」里也有**「联机中继（可选）」**：填自己的 `horizon-relay` 地址
+  （`host:port`），手机流量 / 双重 CGNAT 时用它兜底，留空表示不用。
 
 ## IPv6 联机
 
