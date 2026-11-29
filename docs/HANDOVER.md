@@ -1,5 +1,16 @@
 # Starling 汉化项目 — 交接文档
 
+> **更新（2026-11-29）**：下面 2026-11-22 的内容是项目早期的交接记录，**版本和结论已过时**。
+> 当前状态请看仓库根目录的 `README.md` 与 `CHANGELOG.md`，要点：
+>
+> - 最新版 **v0.9.0-zh-cn.19**（`starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk`，136.2 MiB，
+>   SHA-256 `ed55682b…`），Release 与官网 `starling.wenrongxx.top` 同步；
+> - 游戏内文案**已经汉化**（早期文档里“只做启动器”的范围早已扩大）；
+> - 之后新增：开房间双栈监听 + IPv6 直连提示、好友按钮修复、启动器中继设置、
+>   游戏内更新提示（读官网 `version.json`，站点工作流自动生成版本信息）；
+> - 构建与打包流程未变：Mac 上 `~/build_zh.sh` → `_work/pack_r*.py` → zipalign → apksigner。
+
+
 > 导出时间：2026-11-22 13:45（GMT+8）
 > 用途：交给新的 Agent（DeepSeek Harness）接手，无需阅读原始对话即可开工。
 

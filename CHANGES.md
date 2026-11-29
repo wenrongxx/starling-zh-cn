@@ -86,3 +86,33 @@
 被替换为 **Noto Sans SC 合并 Geist 字重** 的字体（体积各约 13 MB）。
 
 字体不在本仓库里（体积与 SIL OFL 授权），Release 的 APK 已内置；自建方法见 README。
+
+## 8. 联机（IPv6 / 好友 / 中继）
+
+- `crates/horizon-client/src/lan/mod.rs`：`Lan::bind` 默认绑 `[::]` 并设 `IPV6_V6ONLY=0`
+  （socket2），一个端口同时接 IPv4/IPv6；失败回退 `0.0.0.0`。`available_port` 用同一双栈 socket。
+  accept 时把 `::ffff:a.b.c.d` 归一成 v4，IP 封禁与每地址配额不受影响。
+- 开房间后聊天栏给出「IPv6 直连：[地址]:端口」：前缀白色、地址绿色可点复制
+  （`ClickEvent::CopyToClipboard`），并自动复制第一条；多个公网 IPv6 全部列出并编号，
+  末尾一行灰色提示「以上 N 个地址可以都发给朋友测试，哪个能进就用哪个。」
+  相关函数：`lan/mod.rs` 的 `ipv6_hint` / `ipv6_tip` / `global_ipv6s`。
+- 安卓启动时注册 Play with Friends 的邀请码解析器（`android.rs` 里
+  `horizon_hooks::register(&horizon_friends::game::HOOKS)`），大厅「好友」按钮才可点；
+  `horizon-client` 的 `friends` 特性同时打开 `horizon-friends/game`。
+- 启动器设置新增「Friends relay (optional)」文本框（`launcher_pages.rs` 第 15 行），
+  提交时写游戏目录 `horizon.txt` 的 `friendsRelay`；`ui_theme::set_preference` 因此改为 `pub`。
+
+## 9. 更新提示（启动器 + 游戏内）
+
+- `crates/horizon-client/src/ha_launcher/update.rs`（`BUILD` / `VERSION` / `check` / `parse`）：
+  读官网 `https://starling.wenrongxx.top/version.json`，用 `build` 整数比较。
+- 启动器：`launcher.rs` 后台查一次，Play 页卡片里显示「发现新版本 … · 点此更新」横幅。
+- 游戏内：`game/starling/update_offer.rs` 的 `check()` 改成读同一份 `version.json`，
+  弹窗文案全部中文；下载、SHA-256 校验、交给 Android 安装器沿用上游实现。
+- 弹窗正文按字符换行（中文与长 URL），失败原因折成中文。
+
+## 10. 官网与版本页
+
+- `wenrongxx/starling-site`：`version.json` + `.github/workflows/version.yml`，
+  每次发版（或每 6 小时）自动从最新 Release 生成版本号、APK 名、大小、SHA-256、更新说明；
+- `index.html` 的版本、哈希、下载按钮改为读同一份 `version.json`，页面不再手改。
