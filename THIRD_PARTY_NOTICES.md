@@ -5,7 +5,7 @@
 | 组件 | 对应文件 / 位置 | 许可证 | 来源 |
 |---|---|---|---|
 | Starling / Horizon（上游） | 除汉化改动外的 Rust 与 Java 源码 | MIT | https://github.com/starling-client/starling |
-| 陶瓦联机 Terracotta（内置时） | `terracotta-android-arm64v8a.so`、`TerracottaAndroidAPI.java` | AGPL-3.0-or-later | https://github.com/burningtnt/Terracotta |
+| 陶瓦联机 Terracotta（已内置，**已修改**） | `lib/arm64-v8a/libterracotta.so`、`packaging/android/java/net/burningtnt/terracotta/TerracottaAndroidAPI.java`、`packaging/android/java/io/github/juanluci/starling/Terracotta{Manager,VpnService}.java` | AGPL-3.0-or-later | https://github.com/burningtnt/Terracotta |
 | OpenJDK 25（内置运行时） | APK `assets/jre25-android-arm64.tar.xz` | GPLv2 + Classpath Exception | https://adoptium.net |
 | Noto Sans SC / Geist | 字体子集 | SIL OFL 1.1 | Google Fonts / Vercel |
 | libadrenotools、libc++_shared 等 | APK `lib/arm64-v8a/` | 各自的许可证 | 见上游仓库 |
@@ -638,3 +638,17 @@ Copyright (c) 2026 Ludovic Marie and the Horizon contributors.
   load (`loading_frame_due` in `game/runtime/loading_screen.rs`), from its commit f5cf0231bc.
 - Shadow maps of at most 4096 on Android (`shadow_side_limit` in `gfx/pack_shadow.rs`), from
   `max_shadow` in its `gfx/pack_shadow.rs` and `gfx/native_shadow.rs`.
+
+## 对陶瓦联机的修改（AGPL-3.0 §5 要求注明）
+
+修改的文件：`packaging/android/java/net/burningtnt/terracotta/TerracottaAndroidAPI.java`。
+
+改动内容：把 `getPendingVpnServiceRequest()` 里「30 秒未建立隧道」与「请求被拒绝」两处
+`throw new IllegalStateException()` 改为写日志并 `return -1`。
+
+原因：该异常会穿过 JNI 边界，Android 运行时随后调用 `NewStringUTF` 时直接 `SIGABRT` 杀掉进程
+（logcat 里的 `JNI DETECTED ERROR IN APPLICATION: JNI NewStringUTF called with pending exception`）。
+改成返回失败值后，联机失败只会回退到等待状态，不再终止进程。
+
+其余陶瓦文件（`.so` 与 Java API）与上游一致；宿主侧新增的 `TerracottaManager` /
+`TerracottaVpnService` 为本项目所写，同样以 AGPL-3.0-or-later 发布。

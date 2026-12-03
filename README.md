@@ -9,11 +9,11 @@
 
 ## 下载
 
-**最新版：[v0.9.0-zh-cn.19](../../releases/latest)**（arm64-v8a，Android 8+）
+**最新版：[v0.9.0-zh-cn.20](../../releases/latest)**（arm64-v8a，Android 8+）
 
 | 文件 | 大小 | SHA-256 |
 |---|---|---|
-| `starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk` | 136.2 MiB | `ed55682b55a5b03397e9fc83cd24509bd8acd5a4f1207a28941c1268b68426f6` |
+| `starling-0.9.0-arm64-v8a-zh-cn-built-r37.apk` | 136.2 MiB | `c37466fc6d9ccf04e83888af57e7711e9482fea16418b47897dff3fadd47975f` |
 | `SHA256SUMS.txt` | — | 校验用（`sha256sum -c`） |
 
 - 覆盖安装即可：同签名保留数据，换签名需先卸载（存档在 `Starling` 文件夹，不受影响）。
@@ -34,6 +34,23 @@
 完整改动见 [CHANGES.md](CHANGES.md)；每轮的来龙去脉见 [docs/ENGINEERING_LOG.md](docs/ENGINEERING_LOG.md)；
 发行合规说明（不含哪些 Mojang 资源、字体许可、语言文件来源）见 [NOTICE.md](NOTICE.md)。
 正版登录的实现思路见 [docs/LOGIN.md](docs/LOGIN.md)。
+
+## 联机（内置陶瓦联机，实验功能）
+
+- 游戏内「Starling 控制中心」→ **联机**：状态、房间号输入框、加入房间、创建房间、复制房间号、停止联机；
+- 房主：先在游戏里对局域网开放，再点「创建房间」，得到房间号 `U/XXXX-XXXX-XXXX-XXXX`；
+- 加入：把房间号填进输入框点「加入这个房间」，首次需允许 Android 的 VPN 请求；
+- 连上后页面显示 `127.0.0.1:端口`，在「多人游戏 → 直接连接」里填它进服；
+- 组件为陶瓦联机（AGPL-3.0），授权与修改说明见 `THIRD_PARTY_NOTICES.md`。
+
+## 两种包
+
+| 包 | 大小 | 用在哪 |
+|---|---|---|
+| 完整包 `…-built-r37.apk` | 110.9 MiB | 全新安装（内置 JRE，首次启动不用联网下 Java） |
+| 更新包 `…-update-r37.apk` | 78.3 MiB | 已经装过本版的设备，覆盖安装即可（JRE 已在手机上） |
+
+更新提示会优先下载更新包（`version.json` 里的 `apk_update_url`），取不到再退回完整包（R2 → GitHub）。
 
 ## 更新提示
 
