@@ -9,11 +9,11 @@
 
 ## 下载
 
-**最新版：[v0.9.0-zh-cn.20](../../releases/latest)**（arm64-v8a，Android 8+）
+**最新版：[v0.9.0-zh-cn.21](../../releases/latest)**（arm64-v8a，Android 8+）
 
 | 文件 | 大小 | SHA-256 |
 |---|---|---|
-| `starling-0.9.0-arm64-v8a-zh-cn-built-r37.apk` | 136.2 MiB | `c37466fc6d9ccf04e83888af57e7711e9482fea16418b47897dff3fadd47975f` |
+| `starling-0.9.0-arm64-v8a-zh-cn-built-r38.apk` | 110.9 MiB | `959cc3e14bb53af46b57d42dc87cb74b9437e2ddf58be1e85460f877e802e114` |
 | `SHA256SUMS.txt` | — | 校验用（`sha256sum -c`） |
 
 - 覆盖安装即可：同签名保留数据，换签名需先卸载（存档在 `Starling` 文件夹，不受影响）。
@@ -35,6 +35,21 @@
 发行合规说明（不含哪些 Mojang 资源、字体许可、语言文件来源）见 [NOTICE.md](NOTICE.md)。
 正版登录的实现思路见 [docs/LOGIN.md](docs/LOGIN.md)。
 
+## 账号与皮肤（LittleSkin 与自定义皮肤站）
+
+- 支持 **LittleSkin**（Yggdrasil / authlib-injector）账号：启动器、游戏内「账户」页、首次设置向导三处都能登录；
+- 皮肤站地址可自行填写（默认 LittleSkin），也支持其它兼容 Yggdrasil 的皮肤站；
+- 皮肤：启动器头像、大厅预览、服务器内自己与他人的材质都按皮肤站下发的材质解析，无需 Mojang 签名；
+- 联机加入请求发往皮肤站自己的 sessionserver；
+- 微软账号 / Ely.by / 离线账号照旧可用，互不影响。
+
+## 最低要求
+
+- Android 8.0（API 26）及以上，仅 arm64-v8a；
+- Vulkan 或 OpenGL ES 3.x 的 GPU；
+- 建议 3–4 GB 以上内存，安装后至少预留 ~3 GB 空间；
+- 内置 JRE 25，无需另装 Java。
+
 ## 联机（内置陶瓦联机，实验功能）
 
 - 游戏内「Starling 控制中心」→ **联机**：状态、房间号输入框、加入房间、创建房间、复制房间号、停止联机；
@@ -47,8 +62,8 @@
 
 | 包 | 大小 | 用在哪 |
 |---|---|---|
-| 完整包 `…-built-r37.apk` | 110.9 MiB | 全新安装（内置 JRE，首次启动不用联网下 Java） |
-| 更新包 `…-update-r37.apk` | 78.3 MiB | 已经装过本版的设备，覆盖安装即可（JRE 已在手机上） |
+| 完整包 `…-built-r38.apk` | 110.9 MiB | 全新安装（内置 JRE，首次启动不用联网下 Java） |
+| 更新包 `…-update-r38.apk` | 74.6 MiB | 已经装过本版的设备，覆盖安装即可（JRE 已在手机上） |
 
 更新提示会优先下载更新包（`version.json` 里的 `apk_update_url`），取不到再退回完整包（R2 → GitHub）。
 
