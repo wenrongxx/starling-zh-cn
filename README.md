@@ -3,7 +3,7 @@
 > 非官方汉化工程：把 [Starling](https://github.com/starling-client/starling)（Horizon 的安卓启动器 + Minecraft Java 版 Rust 实现）
 > 的启动器界面、设置、向导与游戏内菜单翻成简体中文，并修掉几个和中文相关的功能性 bug。
 >
-> 基于上游 MIT 许可二次分发；与 Mojang / Microsoft 无关。
+> 本项目以 AGPL-3.0-or-later 发布（上游 Starling / Horizon 的 MIT 代码保留原许可）；与 Mojang / Microsoft 无关。
 
 官网：https://starling.wenrongxx.top/
 
@@ -13,7 +13,7 @@
 
 | 文件 | 大小 | SHA-256 |
 |---|---|---|
-| `starling-0.9.0-arm64-v8a-zh-cn-built-r38.apk` | 110.9 MiB | `959cc3e14bb53af46b57d42dc87cb74b9437e2ddf58be1e85460f877e802e114` |
+| `starling-0.9.0-arm64-v8a-zh-cn-built-r38.apk` | 110.9 MiB | `3f750e3301c233b0ceeba6c29afaea783161d101e343d801244ce69cbb1389ad` |
 | `SHA256SUMS.txt` | — | 校验用（`sha256sum -c`） |
 
 - 覆盖安装即可：同签名保留数据，换签名需先卸载（存档在 `Starling` 文件夹，不受影响）。
