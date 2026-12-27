@@ -1,12 +1,12 @@
 # 第三方组件与许可证
 
-本仓库整体按 **AGPL-3.0-or-later** 发布；下表逐项区分各组件及其授权，**不把第三方代码当作本仓库自有代码**。
+本仓库（0.9.0 正式版线）**自有层/改动按 AGPL-3.0-or-later** 发布；上游 Starling **v0.9.0 为 MIT**；第三方组件各自许可。下表逐项区分，**不把第三方代码当作本仓库自有代码**。**0.9.3 测试版**（beta 仓库）按 PolyForm Shield + Sunrise Additional Terms，另行声明，不并入本仓库。
 
 | 组件 | 对应文件 / 位置 | 许可证 | 来源 |
 |---|---|---|---|
-| Starling / Horizon（上游） | 除汉化改动外的 Rust 与 Java 源码 | MIT | https://github.com/starling-client/starling |
-| 陶瓦联机 Terracotta（已内置，**已修改**） | `lib/arm64-v8a/libterracotta.so`、`packaging/android/java/net/burningtnt/terracotta/TerracottaAndroidAPI.java`、`packaging/android/java/io/github/juanluci/starling/Terracotta{Manager,VpnService}.java` | AGPL-3.0-or-later | https://github.com/burningtnt/Terracotta |
-| OpenJDK 25（内置运行时） | APK `assets/jre25-android-arm64.tar.xz` | GPLv2 + Classpath Exception | https://adoptium.net |
+| Starling / Horizon（上游 v0.9.0） | 除汉化改动外的 Rust 与 Java 源码 | MIT | https://github.com/starling-client/starling |
+| 陶瓦联机 Terracotta（已内置，**已修改 Java**） | `source/terracotta/TerracottaAndroidAPI.java`、`TerracottaManager.java`、`TerracottaVpnService.java`；APK `lib/arm64-v8a/libterracotta.so`（上游 0.4.2 未修改预构建） | AGPL-3.0 | https://github.com/burningtnt/Terracotta |
+| OpenJDK 25（内置运行时，未修改） | APK `assets/jre25-android-arm64.tar.xz`；`third_party/jre25/` | GPLv2 + Classpath Exception | https://github.com/openjdk/jdk / https://github.com/AngelAuraMC/angelauramc-openjdk-build |
 | Noto Sans SC / Geist | 字体子集 | SIL OFL 1.1 | Google Fonts / Vercel |
 | libadrenotools、libc++_shared 等 | APK `lib/arm64-v8a/` | 各自的许可证 | 见上游仓库 |
 
@@ -641,7 +641,7 @@ Copyright (c) 2026 Ludovic Marie and the Horizon contributors.
 
 ## 对陶瓦联机的修改（AGPL-3.0 §5 要求注明）
 
-修改的文件：`packaging/android/java/net/burningtnt/terracotta/TerracottaAndroidAPI.java`。
+修改的文件：`net/burningtnt/terracotta/TerracottaAndroidAPI.java`（完整修改源见 [source/terracotta/](source/terracotta/)，源码 zip 也含）。新增宿主文件：`io/github/juanluci/starling/TerracottaManager.java`、`TerracottaVpnService.java`（AGPL-3.0，源码见 `source/terracotta/`）。`libterracotta.so` 为上游 Terracotta 0.4.2 预构建、未修改；对应源码 <https://github.com/burningtnt/Terracotta>；AGPL 全文 = 仓库 `LICENSE`。
 
 改动内容：把 `getPendingVpnServiceRequest()` 里「30 秒未建立隧道」与「请求被拒绝」两处
 `throw new IllegalStateException()` 改为写日志并 `return -1`。
@@ -652,3 +652,12 @@ Copyright (c) 2026 Ludovic Marie and the Horizon contributors.
 
 其余陶瓦文件（`.so` 与 Java API）与上游一致；宿主侧新增的 `TerracottaManager` /
 `TerracottaVpnService` 为本项目所写，同样以 AGPL-3.0-or-later 发布。
+
+
+---
+
+## 0.9.0 停止维护与对应源码（2026-12-28 补充）
+
+- 0.9.0 正式版停止维护；对应源码见 Release 的 `starling-0.9.0-zh-cn-src.zip`、本仓库 `source/`/`i18n/`/`scripts/`/`packaging/` 与上游 v0.9.0 源码；构建说明见 `source/README.md`。
+- 旧内部工程/交接文档已移出公开仓库；旧签名密码不再使用；恢复维护需更换新签名密钥。
+- 0.9.3 测试版的第三方与许可声明见 `wenrongxx/starling-zh-cn-beta`（Shield + Sunrise Additional Terms），与本仓库不同。

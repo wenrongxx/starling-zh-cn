@@ -3,7 +3,11 @@
 > 非官方汉化工程：把 [Starling](https://github.com/starling-client/starling)（Horizon 的安卓启动器 + Minecraft Java 版 Rust 实现）
 > 的启动器界面、设置、向导与游戏内菜单翻成简体中文，并修掉几个和中文相关的功能性 bug。
 >
-> 本项目以 AGPL-3.0-or-later 发布（上游 Starling / Horizon 的 MIT 代码保留原许可）；与 Mojang / Microsoft 无关。
+> 本项目自有层以 **AGPL-3.0-or-later** 发布（上游 Starling v0.9.0 / Horizon 代码保留 MIT 许可；陶瓦联机为 AGPL-3.0；OpenJDK 为 GPLv2+CE；字体 OFL）；与 Mojang / Microsoft 无关。
+>
+> **项目状态：0.9.0 正式版已停止维护（2026-12-28）** — 不再发布新版本；历史 Release、源码与许可保留。**0.9.3 测试版**在 [wenrongxx/starling-zh-cn-beta](https://github.com/wenrongxx/starling-zh-cn-beta)，按 **PolyForm Shield 1.0.0 + Sunrise Additional Terms 1.0** 继续测试维护；两条线许可不同、互不并入。
+>
+> **安全提示**：旧签名密码曾在早期内部文档中出现，相关文档已从当前仓库移除；该旧密码/旧密钥不再用于任何新构建，如恢复维护必须更换新签名密钥（详见 [NOTICE.md](NOTICE.md)）。
 
 官网：https://starling.wenrongxx.top/
 
@@ -15,10 +19,11 @@
 |---|---|---|
 | `starling-0.9.0-arm64-v8a-zh-cn-built-r38.apk` | 110.9 MiB | `3f750e3301c233b0ceeba6c29afaea783161d101e343d801244ce69cbb1389ad` |
 | `SHA256SUMS.txt` | — | 校验用（`sha256sum -c`） |
+| `starling-0.9.0-zh-cn-src.zip` | — | **对应源码**（上游 v0.9.0 + 本仓库改动 + `source/` + 许可/声明；见 [source/README.md](source/README.md)） |
 
 - 覆盖安装即可：同签名保留数据，换签名需先卸载（存档在 `Starling` 文件夹，不受影响）。
 - Java 运行时已内置；首次启动会下载游戏文件（约 670 MB），默认自动测速选择更快的下载源。
-- APK 内 `assets/licenses/` 随附 MIT 许可证全文、第三方声明与合规说明。
+- APK 内 `assets/licenses/` 随附 MIT 许可证、第三方声明与合规说明；**旧 r37/r38 APK 内缺 AGPL 全文**，AGPL 全文（`LICENSE`）、更新后的 `NOTICE.md` 与对应源码随本 Release 一并提供；重新分发/新构建须携带 AGPL 全文与更新后的声明。
 
 ## 这个版本做了什么
 
@@ -31,8 +36,8 @@
 | 中文渲染 | 字体替换为 Noto Sans SC 合并字体；图集字形区域扩容，修掉“切出去再回来整片缺字” |
 | 语言设置 | 默认语言真正存成 `zh_cn`，语言列表不会再出现“界面中文、选中 English” |
 
-完整改动见 [CHANGES.md](CHANGES.md)；每轮的来龙去脉见 [docs/ENGINEERING_LOG.md](docs/ENGINEERING_LOG.md)；
-发行合规说明（不含哪些 Mojang 资源、字体许可、语言文件来源）见 [NOTICE.md](NOTICE.md)。
+完整改动见 [CHANGES.md](CHANGES.md)；对应源码与构建见 [source/README.md](source/README.md)；发行合规说明（许可、Terracotta/JRE/字体、Mojang 资源、语言文件来源）见 [NOTICE.md](NOTICE.md)。
+旧内部工程/交接文档（含本机构建信息与旧签名密码）已从公开仓库移除并归档到发布者本地，详见 [NOTICE.md](NOTICE.md) 安全提示。
 正版登录的实现思路见 [docs/LOGIN.md](docs/LOGIN.md)。
 
 ## 账号与皮肤（LittleSkin 与自定义皮肤站）
@@ -112,20 +117,23 @@ i18n/zh_cn.json              内置语言文件（assets/horizon/lang/zh_cn.json
 packaging/minecraft-zh_cn.json  皮肤包语言文件（必须与上面那份保持一致）
 packaging/pack.mcmeta        语言声明（zh_cn / en_us），语言列表靠它
 scripts/build_zh_mac.sh      macOS 上交叉编译 libhorizon_android.so
-docs/HANDOVER.md             构建、装机、调试的完整说明
-docs/ENGINEERING_LOG.md      每轮改了什么、怎么验证、遗留问题
-docs/HANDOVER_PROMPT.md      继续这个项目时的速查
+source/                      0.9.0 对应源码补充：源码组成、Terracotta 修改源、构建/打包说明
+source/terracotta/           TerracottaAndroidAPI.java（修改）+ TerracottaManager/VpnService.java
 docs/LOGIN.md                微软正版登录的排查与修复思路
 third_party/jre25/          OpenJDK 25 的许可证与来源说明（APK 内也随附）
 NOTICE.md                    发行合规说明（不含 Mojang 资源、字体许可、语言文件来源）
 CHANGELOG.md                 版本记录
 fonts/OFL.txt                Noto Sans SC / Geist 的 SIL OFL 1.1 许可证
-THIRD_PARTY_NOTICES.md       上游的第三方声明（原样保留）
+THIRD_PARTY_NOTICES.md       上游第三方声明 + 本分支补充（Terracotta/JRE/字体/许可说明）
+LICENSE                      AGPL-3.0（本仓库自有层）
+LICENSE-MIT.txt              上游 Starling v0.9.0 / Horizon 的 MIT 许可证
 ```
 
 ## 构建
 
-1. 准备上游源码树与 Rust、Android NDK r27c（脚本会检查，缺了会自己下）。
+> 完整对应源码与逐步打包说明见 [source/README.md](source/README.md)；本节是简要版。
+
+1. 准备上游源码树（v0.9.0）与 Rust、Android NDK r27c（脚本会检查，缺了会自己下）。
 2. **字体**：把 `crates/horizon-theme/fonts/Geist-{Regular,Medium,SemiBold}.ttf` 与 `GeistMono-Regular.ttf`
    换成 Noto Sans SC（可只保留常用字以减小体积）合并 Geist 字重的字体；不换的话中文会显示成方框。
    字体不在仓库里（体积 + SIL OFL 授权），Release 的 APK 已内置。
@@ -148,23 +156,25 @@ THIRD_PARTY_NOTICES.md       上游的第三方声明（原样保留）
 
 ## 许可证
 
-- **本仓库（含汉化改动、构建脚本与文档）：[AGPL-3.0-or-later](LICENSE)**；
-- **来自上游 Starling / Horizon 的代码：MIT**，版权归原作者，原文见 [LICENSE-MIT.txt](LICENSE-MIT.txt)；
-- 上游 MIT 代码与本仓库改动可以共存（MIT 与 AGPL 兼容，MIT 的部分保持 MIT 并保留通知）。
+- **本仓库自有层（汉化改动、Rust/Java 改动、构建脚本、文档、重新打包）：[AGPL-3.0-or-later](LICENSE)**；
+- **来自上游 Starling v0.9.0 / Horizon 的代码：MIT**，版权归原作者，原文见 [LICENSE-MIT.txt](LICENSE-MIT.txt)；
+- **陶瓦联机 Terracotta：AGPL-3.0**（修改/新增 Java 源码在 [source/terracotta/](source/terracotta/)；`libterracotta.so` 为上游 0.4.2 未修改预构建；AGPL 全文 = `LICENSE`）；
+- **OpenJDK 25：GPLv2 + Classpath Exception**（[third_party/jre25/](third_party/jre25/)；对应源码见 [source/README.md](source/README.md)）；
+- **字体：SIL OFL 1.1**（[fonts/OFL.txt](fonts/OFL.txt)）；
+- **对应源码**：Release 附件 `starling-0.9.0-zh-cn-src.zip` + 本仓库（`i18n/`、`scripts/`、`packaging/`、`source/`）+ 上游 Starling v0.9.0 源码；见 [source/README.md](source/README.md)。
 
 ### 组件区分
 
 | 组件 | 位置 | 许可证 |
 |---|---|---|
-| 本汉化版的改动（Rust / 文档 / 构建脚本） | 本仓库 | AGPL-3.0-or-later |
-| 上游 Starling / Horizon（Rust 与 Java 源码） | 上游仓库 | MIT |
-| 陶瓦联机 Terracotta（Android `.so` 与 `TerracottaAndroidAPI.java`，内置时） | `third_party/` 或 APK | AGPL-3.0-or-later |
+| 本汉化版的改动（Rust/Java/文档/构建脚本/打包） | 本仓库 + 源码 zip | AGPL-3.0-or-later |
+| 上游 Starling v0.9.0 / Horizon（Rust 与 Java 源码） | 上游仓库 | MIT |
+| 陶瓦联机 Terracotta（Java 修改源 + 上游 0.4.2 `.so`） | `source/terracotta/` + APK `lib/` | AGPL-3.0 |
 | 内置 OpenJDK 25 | APK `assets/jre25-*` | GPLv2 + Classpath Exception |
 | 字体（Noto Sans SC / Geist） | 字体子集 | SIL OFL 1.1 |
 | libadrenotools 等上游原生库 | APK `lib/` | 见 THIRD_PARTY_NOTICES.md |
 
-非官方项目，与 Mojang / Microsoft 无关；APK 不分发 Minecraft 游戏资源。
-
+非官方项目，与 Mojang / Microsoft 无关；APK 不分发 Minecraft 游戏资源。**0.9.0 已停止维护**；0.9.3 测试版按 Shield + Sunrise Additional Terms 在 beta 仓库维护，与本仓库许可不同、互不并入。
 
 ## 致谢
 
