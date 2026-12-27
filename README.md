@@ -6,8 +6,6 @@
 > 本项目自有层以 **AGPL-3.0-or-later** 发布（上游 Starling v0.9.0 / Horizon 代码保留 MIT 许可；陶瓦联机为 AGPL-3.0；OpenJDK 为 GPLv2+CE；字体 OFL）；与 Mojang / Microsoft 无关。
 >
 > **项目状态：0.9.0 正式版已停止维护（2026-12-28）** — 不再发布新版本；历史 Release、源码与许可保留。**0.9.3 测试版**在 [wenrongxx/starling-zh-cn-beta](https://github.com/wenrongxx/starling-zh-cn-beta)，按 **PolyForm Shield 1.0.0 + Sunrise Additional Terms 1.0** 继续测试维护；两条线许可不同、互不并入。
->
-> **安全提示**：旧签名密码曾在早期内部文档中出现，相关文档已从当前仓库移除；该旧密码/旧密钥不再用于任何新构建，如恢复维护必须更换新签名密钥（详见 [NOTICE.md](NOTICE.md)）。
 
 官网：https://starling.wenrongxx.top/
 
